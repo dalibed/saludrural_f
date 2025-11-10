@@ -1,0 +1,257 @@
+
+:root{
+  /* Colores de marca */
+  --brand-green: #0f9d58;
+  --brand-green-dark: #0b7f48;
+  --brand-green-light: #14c27d;
+  --brand-green-ghost: #9ef5c9;     /* verde muy suave para fondos */
+
+  /* Neutros */
+  --text: #222;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --bg-alt: #f7f9f8;
+
+  /* Sombras y efectos */
+  --shadow-soft: 0 8px 20px rgba(0,0,0,.08);
+  --shadow-strong: 0 16px 36px rgba(0,0,0,.14);
+  --blur: blur(10px);
+
+  /* Timing */
+  --transition: all .28s ease;
+}
+
+/* ---------- 2) Base tipográfica y layout ---------- */
+html, body{
+  margin:0;
+  padding:0;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+.container-wide{
+  /* Útil cuando necesitas más ancho que el container bootstrap */
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* ---------- 3) Navbar (Header) ---------- */
+.navbar{
+  background: linear-gradient(90deg,var(--brand-green), var(--brand-green-dark));
+  box-shadow: var(--shadow-soft);
+}
+.navbar .navbar-brand{
+  letter-spacing: .3px;
+}
+.navbar .nav-link{
+  color:#fff !important;
+  position: relative;
+  transition: var(--transition);
+}
+.navbar .nav-link::after{
+  content:"";
+  position:absolute;
+  left:10%;
+  bottom:-2px;
+  height:2px;
+  width:0;
+  background:#fff;
+  transition: var(--transition);
+}
+.navbar .nav-link:hover{ transform: translateY(-1px); }
+.navbar .nav-link:hover::after{ width:80%; }
+
+/* ---------- 4) Hero con overlay + shapes decorativos ---------- */
+.hero{
+    width:100%;
+    min-height: 86vh;                       /* un poco más alto */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+    position: relative;
+    /* Imagen + velo */
+    background:
+    linear-gradient(rgba(15,157,88,.55), rgba(15,157,88,.55)),
+    url("/src/assets/home.jpg")
+    center/cover no-repeat;
+    background-attachment: fixed;           /* parallax suave */
+    overflow:hidden;
+    box-shadow: inset 0 -10px 24px rgba(0,0,0,.22);
+}
+
+/* círculos difusos decorativos */
+.hero::before,
+.hero::after{
+  content:"";
+  position:absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity:.35;
+}
+.hero::before{
+  width: 280px; height:280px;
+  left:-60px; bottom:-40px;
+  background: #ffffff;
+}
+.hero::after{
+  width: 360px; height:360px;
+  right:-80px; top:-60px;
+  background: #c1f3dc;
+}
+
+/* Contenedor interno del hero */
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding: 1rem;
+}
+.text-shadow{ text-shadow: 0 6px 18px rgba(0,0,0,.35); }
+
+/* Botón con pulso para CTA principal */
+.btn-pulse{
+  position: relative;
+}
+.btn-pulse::after{
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border-radius: 14px;
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse{
+  0%   { box-shadow: 0 0 0 0 rgba(15,157,88,.50); }
+  70%  { box-shadow: 0 0 0 14px rgba(15,157,88,0); }
+  100% { box-shadow: 0 0 0 0 rgba(15,157,88,0); }
+}
+
+/* ---------- 5) Botones (mejoras sutiles) ---------- */
+.btn-success{
+  background: var(--brand-green);
+  border-color: var(--brand-green-dark);
+  transition: var(--transition);
+}
+.btn-success:hover{
+  background: var(--brand-green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(15,157,88,.28);
+}
+.btn-outline-light:hover{
+  transform: translateY(-2px);
+}
+
+/* ---------- 6) Tarjetas y efectos ---------- */
+.card.border-0.shadow-soft{
+  box-shadow: var(--shadow-soft);
+  border-radius: 20px;
+  transition: var(--transition);
+  border: 1px solid rgba(15,157,88,.06);
+}
+.card.border-0.shadow-soft:hover{
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* “Glassmorphism” para destacar en fondos coloreados */
+.glass-card{
+  background: rgba(255,255,255,.88);
+  backdrop-filter: var(--blur);
+  border: 1px solid rgba(255,255,255,.45);
+}
+
+/* Hover-up genérico para cualquier bloque */
+.hover-up{ transition: var(--transition); }
+.hover-up:hover{ transform: translateY(-6px); }
+
+/* Badge suave para ratings o estados */
+.badge-soft{
+  background: var(--brand-green-ghost);
+  color: var(--brand-green-dark);
+  border: 1px solid rgba(20, 194, 125, .24);
+  padding:.4rem .6rem;
+  border-radius: 10px;
+  font-weight:600;
+}
+
+/* ---------- 7) Secciones con ritmo visual ---------- */
+/* Servicios: degradado sutil para dar “vida” */
+.section-services{
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+}
+
+/* Profesionales: fondo alterno + patrón CSS muy ligero */
+.section-pros{
+  background:
+    radial-gradient( at 10% 0%, rgba(20,194,125,.08) 0, transparent 40%),
+    radial-gradient( at 90% 100%, rgba(15,157,88,.06) 0, transparent 45%),
+    var(--bg-alt);
+}
+
+/* Contacto: limpio con carta glass */
+.section-contact{
+  background: #fff;
+}
+
+/* Títulos con subrayado “marca” */
+.title-underline{
+  position: relative;
+  display: inline-block;
+}
+.title-underline::after{
+  content:"";
+  display:block;
+  height: 3px;
+  width: 68px;
+  background: var(--brand-green-light);
+  border-radius: 3px;
+  margin: .6rem auto 0;
+}
+
+/* ---------- 8) Footer ---------- */
+footer{
+  background: linear-gradient(90deg,var(--brand-green), var(--brand-green-dark));
+  color:#fff;
+  box-shadow: 0 -6px 16px rgba(0,0,0,.08);
+}
+
+/* ---------- 9) Responsivo ---------- */
+@media (max-width: 992px){
+  .hero{ min-height: 76vh; }
+  .hero h1{ font-size: 2.1rem; }
+}
+@media (max-width: 576px){
+  .hero h1{ font-size: 1.9rem; }
+  .container-wide{ padding-inline: .75rem; }
+}
+
+/* ====== Sistema de secciones y títulos ====== */
+.section { padding: 5rem 0; }
+.section-sm { padding: 3rem 0; }
+
+.section-light { background: #fff; }
+.section-alt { background: var(--bg-alt); }
+
+.title { font-weight: 800; letter-spacing:.2px; }
+.title-underline{ position:relative; display:inline-block; }
+.title-underline::after{
+  content:""; display:block; height:3px; width:72px;
+  background: var(--brand-green-light); border-radius:3px; margin:.6rem auto 0;
+}
+
+/* ====== Botones CTA ligeramente más redondeados ====== */
+.btn-cta { border-radius: 14px; padding:.8rem 1.2rem; }
+
+/* ====== Tablas: zebra + hover ====== */
+.table tbody tr:nth-child(odd){ background: rgba(15,157,88,.02); }
+.table-hover tbody tr:hover{ background: rgba(15,157,88,.06); }
+
+/* ====== Badges de estado suaves (para Citas) ====== */
+.badge-success-soft{ background: #e7f7ef; color: #0b7f48; border:1px solid #c7eedc; }
+.badge-warning-soft{ background:#fff7e6; color:#a15c00; border:1px solid #ffe2b0; }
+
+/* ====== Navbar sticky (siempre visible) ====== */
+.navbar.sticky { position: sticky; top:0; z-index: 1020; }
