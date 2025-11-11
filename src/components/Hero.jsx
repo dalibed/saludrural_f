@@ -1,4 +1,5 @@
 // ✅ Importa correctamente la imagen local
+import { Link } from "react-router-dom";
 import heroImg from "@/assets/home.jpg";
 
 
@@ -27,18 +28,18 @@ export default function Hero() {
 
         {/* Botones principales */}
         <div className="d-flex justify-content-center gap-2 flex-wrap">
-          <a
-            href="/medicos"
+          <Link
+            to="/medicos"
             className="btn btn-light btn-lg text-success fw-semibold btn-pulse"
           >
             Buscar médicos
-          </a>
-          <a
-            href="#contacto"
+          </Link>
+          <Link
+            to="/#contacto"
             className="btn btn-outline-light btn-lg fw-semibold"
           >
             Contáctanos
-          </a>
+          </Link>
         </div>
 
         {/* Indicador scroll */}

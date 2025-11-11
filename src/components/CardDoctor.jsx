@@ -1,4 +1,6 @@
 // src/components/CardDoctor.jsx
+import { Link } from "react-router-dom";
+
 export default function CardDoctor({ nombre, esp, ciudad, rating, foto }) {
     return (
     <div className="card border-0 shadow-soft h-100 text-center p-4 hover-up glass-card">
@@ -20,7 +22,7 @@ export default function CardDoctor({ nombre, esp, ciudad, rating, foto }) {
         <span className="badge badge-soft"> {rating ? Number(rating).toFixed(1) : "4.8"} </span>
         </div>
 
-        <a className="btn btn-success btn-sm fw-semibold" href="/medicos">Ver perfil</a>
+        <Link className="btn btn-success btn-sm fw-semibold" to="/medicos">Ver perfil</Link>
     </div>
     );
 }
