@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import TableList from "../components/TableList";
 
 export default function Pacientes() {
@@ -17,7 +18,7 @@ export default function Pacientes() {
 const columns = ["id", "nombre", "documento", "correo", "telefono", "acciones"];
 const data = pacientes.map(p => ({
   ...p,
-  acciones: <a href={`/historial/${p.id}`} className="btn btn-sm btn-success">Ver historial</a>
+  acciones: <Link to={`/pacientes/${p.id}/historial`} className="btn btn-sm btn-success">Ver historial</Link>
 }));
 
 return (

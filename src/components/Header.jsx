@@ -21,7 +21,9 @@ export default function Header() {
             <li className="nav-item"><Link className="nav-link" to="/">Inicio</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/medicos">Médicos</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/pacientes">Pacientes</Link></li>
-
+            <li className="nav-item"><Link className="nav-link" to="/citas">Citas</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/usuarios">Usuarios</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/dashboard">Dashboard</Link></li>
             {/* 2) CAMBIO: antes era <a href="#contacto">, ahora <Link to="/#contacto"> para NO recargar la SPA */}
             <li className="nav-item"><Link className="nav-link" to="/#contacto">Contacto</Link></li>
           </ul>
